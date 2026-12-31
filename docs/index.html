@@ -178,7 +178,7 @@ footer p{max-width:70ch}
 .more{display:flex;justify-content:center;margin-top:18px}
 
 /* dialog */
-dialog.sheet{border:0;padding:0;border-radius:20px;width:min(1040px,calc(100vw - 24px));max-height:calc(100vh - 32px);box-shadow:0 24px 64px rgba(27,33,64,.32);color:var(--ink)}
+dialog.sheet{border:0;padding:0;border-radius:20px;width:min(1040px,calc(100vw - 24px));max-height:calc(100vh - 32px); max-height:calc(100svh - 32px);box-shadow:0 24px 64px rgba(27,33,64,.32);color:var(--ink)}
 dialog.sheet::backdrop{background:rgba(27,33,64,.5)}
 .sheet .shead{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);padding:18px 24px 14px;display:flex;gap:16px;align-items:flex-start;border-top:8px solid var(--gc)}
 .sheet .shead h2{font-size:clamp(20px,2.4vw,26px);line-height:1.22}
@@ -422,15 +422,15 @@ nav.menu a.on{color:#fff;opacity:1;box-shadow:inset 0 -2px 0 #fff;font-weight:60
 .xhero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;
   background:#000 url(img/home/space-1280.jpg) center 40%/cover no-repeat;margin-top:-64px}
 @media (min-width:900px){.xhero{background-image:url(img/home/space.jpg)}}
-.xhero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,0) 100%),linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,0) 45%)}
+.xhero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,0) 100%),linear-gradient(0deg,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.762) 9%,rgba(0,0,0,0.611) 15.75%,rgba(0,0,0,0.425) 22.5%,rgba(0,0,0,0.239) 29.25%,rgba(0,0,0,0.088) 36%,rgba(0,0,0,0) 45%)}
 .xhero-in{position:relative;padding-bottom:13vh;padding-top:120px}
 .xkick{text-transform:uppercase;letter-spacing:.24em;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.75);margin:0 0 18px}
 .xhero h1{max-width:14ch;text-shadow:0 2px 30px rgba(0,0,0,.4)}
 .xlede{max-width:46ch;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:rgba(255,255,255,.82);margin-top:20px}
 .xcta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.xcredit{position:absolute;right:18px;bottom:14px;z-index:2;font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.5);text-decoration:none}
+.xcredit{position:absolute;right:18px;bottom:14px;z-index:2;font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.5);text-decoration:none}
 .xcredit:hover{color:#fff}
-.xscroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.3em;font-size:10.5px;text-decoration:none;padding-bottom:30px}
+.xscroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.3em;font-size:11.5px;text-decoration:none;padding-bottom:30px}
 .xscroll::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:24px;background:rgba(255,255,255,.6);animation:xs 2s infinite}
 @keyframes xs{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media (max-width:700px){.xscroll{display:none}.xcredit{left:18px;right:auto}}
@@ -532,17 +532,23 @@ html body header a.brand > *{position:absolute!important;width:1px!important;hei
 html body header a.brand::before{content:"";display:block;position:static;flex:1 1 auto;width:100%;height:auto;max-height:none;min-width:0;aspect-ratio:755 / 150;border:0;border-radius:0;background:currentColor var(--sl-color) left center/var(--sl-size) 100% no-repeat;-webkit-mask:var(--sl-letters) center/100% 100% no-repeat;mask:var(--sl-letters) center/100% 100% no-repeat;box-shadow:none;animation:none;transform:none}
 @media(max-width:540px){html body header a.brand{max-width:46vw!important}}
 @media(max-width:359px){html body header a.brand{flex-basis:auto;width:36px;max-width:36px!important}html body header a.brand::before{aspect-ratio:1;background:transparent var(--sl-icon) center/contain no-repeat;-webkit-mask:var(--sl-cut) center/contain no-repeat;mask:var(--sl-cut) center/contain no-repeat;border:0;border-radius:0;box-sizing:border-box}}
+
+/* Polish: slashed zeros in code, hanging quote marks, highlights that stick out past the text, a focus ring on every control */
+code,kbd,samp,pre{font-variant-numeric:slashed-zero tabular-nums}
+blockquote,q,.quote{hanging-punctuation:first last}
+mark{padding:.06em .22em;margin-inline:-.22em;border-radius:.22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:where(a,button,input,select,textarea,summary,[tabindex]):where(:focus-visible){outline:2px solid currentColor;outline-offset:3px}
 </style>
 
 <meta property="og:title" content="SDG Explorer India">
 <meta property="og:description" content="India&#x27;s progress on the 17 Sustainable Development Goals from official sources: UN SDG database, MoSPI, NITI Aayog and NFHS district fact sheets.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sahiljangra12.github.io/sdg-explorer-india/">
-<meta property="og:image" content="https://sahiljangra12.github.io/assets/social/projects/sdg-explorer-india.jpg">
+<meta property="og:image" content="https://sahillab.com/assets/social/projects/sdg-explorer-india.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sahiljangra12.github.io/assets/social/projects/sdg-explorer-india.jpg">
+<meta name="twitter:image" content="https://sahillab.com/assets/social/projects/sdg-explorer-india.jpg">
 </head>
 <body>
 <header class="top">
